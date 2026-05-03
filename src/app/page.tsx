@@ -90,7 +90,7 @@ export default function Home() {
 
       <section className="px-6 mt-6 space-y-4">
         <h2 className="text-xl font-headline font-bold">Top Rated Near You</h2>
-        <div className="flex gap-4 overflow-x-auto pb-6 no-scrollbar -mx-6 px-6">
+        <div className="flex gap-4 overflow-x-auto pb-6 no-scrollbar -mx-6 px-6 mt-[50vh]">
           {providers.map((provider) => (
             <Link key={provider.id} href={`/provider/${provider.id}`} className="min-w-[280px]">
               <Card className="overflow-hidden border-border hover:shadow-md transition-all h-full">
