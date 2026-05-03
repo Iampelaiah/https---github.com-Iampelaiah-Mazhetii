@@ -5,8 +5,6 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { 
   Search, 
-  Map as MapIcon, 
-  Briefcase, 
   MessageSquare, 
   User,
   LayoutDashboard,
@@ -20,12 +18,13 @@ export function Navigation() {
   const pathname = usePathname()
   
   // Simple role detection based on path
-  const isProvider = pathname.startsWith('/jobs') || pathname.includes('/earnings') || pathname.includes('/schedule')
+  const isProvider = pathname.startsWith('/jobs') || pathname.startsWith('/earnings') || pathname.startsWith('/schedule')
 
   const clientItems = [
     { href: "/", label: "Home", icon: Search },
     { href: "/discovery", label: "Explore", icon: Compass },
     { href: "/messages", label: "Chat", icon: MessageSquare },
+    { href: "/wallet", label: "Wallet", icon: Wallet },
     { href: "/profile", label: "Profile", icon: User },
   ]
 
