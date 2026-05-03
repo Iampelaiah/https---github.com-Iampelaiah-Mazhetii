@@ -10,14 +10,15 @@ import {
   LayoutDashboard,
   Calendar,
   Wallet,
-  Compass
+  Compass,
+  History
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export function Navigation() {
   const pathname = usePathname()
   
-  // Simple role detection based on path
+  // Role detection: Providers manage jobs, schedules, and earnings.
   const isProvider = pathname.startsWith('/jobs') || pathname.startsWith('/earnings') || pathname.startsWith('/schedule')
 
   const clientItems = [
