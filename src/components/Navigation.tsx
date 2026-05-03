@@ -21,7 +21,7 @@ export function Navigation() {
   const isProvider = pathname.startsWith('/jobs') || pathname.startsWith('/earnings') || pathname.startsWith('/schedule')
 
   const clientItems = [
-    { href: "/", label: "Home", icon: Search },
+    { href: "/client", label: "Home", icon: Search },
     { href: "/discovery", label: "Explore", icon: Compass },
     { href: "/messages", label: "Chat", icon: MessageSquare },
     { href: "/wallet", label: "Wallet", icon: Wallet },
