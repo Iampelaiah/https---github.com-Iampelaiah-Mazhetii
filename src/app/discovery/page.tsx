@@ -1,19 +1,55 @@
+
 "use client"
 
 import { Navigation } from "@/components/Navigation"
 import { Input } from "@/components/ui/input"
-import { Search, MapPin, Navigation as NavIcon, Star } from "lucide-react"
-import { Card } from "@/components/ui/card"
+import { Search, MapPin, Navigation as NavIcon, Star, Filter, Heart, ArrowUpRight } from "lucide-react"
+import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { useEffect, useState } from "react"
+import Image from "next/image"
+import { motion } from "framer-motion"
 
-const MOCK_LOCATIONS = [
-  { id: 1, lat: 45, lng: 45, name: "David's Carpentry", rating: 4.5, dist: "0.5km" },
-  { id: 2, lat: 30, lng: 60, name: "Maria's Paints", rating: 4.9, dist: "1.2km" },
-  { id: 3, lat: 70, lng: 20, name: "Fast Fix Electrical", rating: 4.2, dist: "2.1km" },
+const MOCK_PROJECTS = [
+  { 
+    id: 1, 
+    title: "Modern Bathroom Renovation", 
+    provider: "Thabo's Plumbing", 
+    image: "https://picsum.photos/seed/project1/600/800",
+    tags: ["Plumbing", "Interiors"],
+    rating: 4.9,
+    isVerified: true
+  },
+  { 
+    id: 2, 
+    title: "Emergency Pipe Fix", 
+    provider: "QuickRepair Pros", 
+    image: "https://picsum.photos/seed/project2/600/400",
+    tags: ["Maintenance"],
+    rating: 4.7,
+    isVerified: true
+  },
+  { 
+    id: 3, 
+    title: "Exterior House Paint", 
+    provider: "Maria's Paints", 
+    image: "https://picsum.photos/seed/project3/600/700",
+    tags: ["Painting"],
+    rating: 4.8,
+    isVerified: false
+  },
+  { 
+    id: 4, 
+    title: "Decorative Security Gate", 
+    provider: "Iron Artisan", 
+    image: "https://picsum.photos/seed/project4/600/900",
+    tags: ["Welding"],
+    rating: 4.9,
+    isVerified: true
+  }
 ]
 
-export default function Discovery() {
+export default function ExploreFeed() {
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
@@ -23,57 +59,88 @@ export default function Discovery() {
   if (!mounted) return null
 
   return (
-    <div className="relative h-screen w-full bg-muted overflow-hidden">
-      {/* Mock Map Background */}
-      <div className="absolute inset-0 bg-[#e5e5f7]" style={{ backgroundImage: "radial-gradient(#A86F5C 0.5px, #F7F3F1 0.5px)", backgroundSize: "20px 20px" }}>
-        {/* Mock Map Pins */}
-        {MOCK_LOCATIONS.map((loc) => (
-          <div 
-            key={loc.id} 
-            className="absolute p-2 bg-white rounded-full shadow-lg border-2 border-primary animate-bounce cursor-pointer"
-            style={{ top: `${loc.lat}%`, left: `${loc.lng}%` }}
-          >
-            <MapPin className="h-5 w-5 text-primary" />
+    <div className="min-h-screen bg-background pb-28">
+      <header className="p-6 pb-2 space-y-4 sticky top-0 bg-background/80 backdrop-blur-xl z-50">
+        <div className="flex justify-between items-end">
+          <div>
+            <Badge variant="secondary" className="bg-primary/5 text-primary text-[9px] font-bold px-2 py-0.5 border-primary/10 mb-2 uppercase tracking-widest">
+              Verified Marketplace
+            </Badge>
+            <h1 className="text-3xl font-headline font-bold text-primary italic">Explore Results</h1>
           </div>
-        ))}
-      </div>
-
-      <header className="absolute top-6 left-6 right-6 z-10 space-y-2">
+          <button className="h-10 w-10 bg-card rounded-xl border border-border shadow-sm flex items-center justify-center">
+            <Filter className="h-4 w-4 text-primary" />
+          </button>
+        </div>
+        
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input 
-            placeholder="Search providers in this area..." 
-            className="pl-10 h-12 rounded-full border-none bg-white/90 backdrop-blur shadow-lg"
+            placeholder="Search verified work nearby..." 
+            className="pl-10 h-12 rounded-2xl border-none bg-muted shadow-inner"
           />
+        </div>
+
+        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          {["All", "Plumbing", "Painting", "Electrical", "Gardening"].map((cat) => (
+            <Badge key={cat} variant="outline" className="px-4 py-1.5 rounded-full whitespace-nowrap border-primary/20 hover:bg-primary/5 cursor-pointer">
+              {cat}
+            </Badge>
+          ))}
         </div>
       </header>
 
-      <div className="absolute bottom-24 left-6 right-6 z-10 overflow-x-auto flex gap-4 no-scrollbar pb-2">
-        {MOCK_LOCATIONS.map((loc) => (
-          <Card key={loc.id} className="min-w-[280px] bg-white/95 backdrop-blur border-none shadow-xl overflow-hidden p-4">
-            <div className="flex justify-between items-start">
-              <div>
-                <h3 className="font-bold text-lg font-headline">{loc.name}</h3>
-                <div className="flex items-center gap-1 text-sm text-muted-foreground">
-                  <Star className="h-3 w-3 fill-accent text-accent" />
-                  <span>{loc.rating}</span>
+      <main className="px-4 columns-2 gap-4 space-y-4 mt-4">
+        {MOCK_PROJECTS.map((project) => (
+          <motion.div 
+            key={project.id}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: project.id * 0.1 }}
+            className="break-inside-avoid"
+          >
+            <Card className="border-none shadow-sm overflow-hidden rounded-[2rem] bg-card hover:shadow-xl transition-shadow group">
+              <div className="relative">
+                <Image 
+                  src={project.image} 
+                  alt={project.title} 
+                  width={300} 
+                  height={400} 
+                  className="w-full h-auto group-hover:scale-105 transition-transform duration-500" 
+                  data-ai-hint="artisan project"
+                />
+                <button className="absolute top-4 right-4 h-8 w-8 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-white hover:text-primary transition-colors">
+                  <Heart className="h-4 w-4" />
+                </button>
+                <div className="absolute bottom-4 left-4">
+                   <Badge className="bg-white/90 text-primary text-[8px] font-black uppercase backdrop-blur-sm border-none">
+                     {project.tags[0]}
+                   </Badge>
                 </div>
               </div>
-              <Badge variant="outline" className="border-primary/30 text-primary">
-                {loc.dist}
-              </Badge>
-            </div>
-            <div className="mt-4 flex gap-2">
-              <button className="flex-1 bg-primary text-white h-10 rounded-lg text-sm font-medium flex items-center justify-center gap-2">
-                <NavIcon className="h-4 w-4" /> Directions
-              </button>
-              <button className="h-10 w-10 border border-border rounded-lg flex items-center justify-center">
-                <Star className="h-4 w-4 text-muted-foreground" />
-              </button>
-            </div>
-          </Card>
+              <CardContent className="p-4 space-y-3">
+                <h3 className="font-bold text-sm leading-tight line-clamp-2">{project.title}</h3>
+                
+                <div className="flex items-center justify-between gap-2 border-t border-border/50 pt-3">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <div className="h-6 w-6 rounded-full bg-muted shrink-0 overflow-hidden relative">
+                      <Image src={`https://picsum.photos/seed/p${project.id}/50/50`} alt={project.provider} fill className="object-cover" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-bold text-primary truncate leading-none mb-0.5">{project.provider}</p>
+                      <div className="flex items-center gap-1 text-[8px] text-muted-foreground font-black uppercase tracking-tighter">
+                        <Star className="h-2 w-2 fill-accent text-accent" />
+                        {project.rating}
+                      </div>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="h-3 w-3 text-muted-foreground" />
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
         ))}
-      </div>
+      </main>
 
       <Navigation />
     </div>

@@ -17,7 +17,9 @@ import {
   DollarSign,
   MessageSquare,
   TrendingUp,
-  Star
+  Star,
+  Wallet,
+  ArrowRight
 } from "lucide-react"
 import { intelligentJobMatchForProviders } from "@/ai/flows/intelligent-job-match-for-providers"
 import { useToast } from "@/hooks/use-toast"
@@ -29,6 +31,7 @@ import {
   DialogDescription,
   DialogFooter,
 } from "@/components/ui/dialog"
+import Link from "next/link"
 
 const MOCK_PROVIDER = {
   id: "prov_99",
@@ -43,7 +46,7 @@ const MOCK_JOBS = [
   {
     id: "job_1",
     title: "Leaky Faucet in Kitchen",
-    description: "The main kitchen faucet is leaking heavily and needs immediate repair. Might need part replacement. The water is pooling under the sink and causing potential damage to the cabinetry.",
+    description: "The main kitchen faucet is leaking heavily and needs immediate repair.",
     requiredSkills: ["Plumbing"],
     location: "Downtown Plaza, Apt 4B",
     urgency: "Immediate",
@@ -52,20 +55,11 @@ const MOCK_JOBS = [
   {
     id: "job_2",
     title: "Full Bathroom Remodel",
-    description: "Looking for an expert to redo piping for a full bathroom remodel. Project involves moving the toilet location and installing a double vanity. Blueprints are available.",
+    description: "Looking for an expert to redo piping for a full bathroom remodel.",
     requiredSkills: ["Plumbing", "Pipe Fitting"],
     location: "Riverside District",
     urgency: "Next Week",
     budget: "$2000 - $3500"
-  },
-  {
-    id: "job_3",
-    title: "Wall Painting (Living Room)",
-    description: "Need a painter for a 15x20 living room. Paint already purchased. Two coats of eggshell finish required. Furniture will be moved to the center of the room.",
-    requiredSkills: ["Painting"],
-    location: "Suburb Heights",
-    urgency: "Flexible",
-    budget: "$200"
   }
 ]
 
@@ -91,13 +85,8 @@ export default function ProviderDashboard() {
     }
   }
 
-  const handleViewDetails = (job: any) => {
-    setSelectedJob(job)
-    setIsDetailOpen(true)
-  }
-
   return (
-    <div className="p-6 pb-28">
+    <div className="p-6 pb-28 min-h-screen bg-background">
       <header className="mb-6 pt-6 flex justify-between items-start">
         <div>
            <Badge variant="secondary" className="bg-primary/5 text-primary text-[9px] font-bold px-2 py-0.5 border-primary/10 mb-2">
@@ -110,36 +99,40 @@ export default function ProviderDashboard() {
               <Star className="h-4 w-4 fill-current" />
               <span className="text-sm font-black">4.9</span>
            </div>
-           <span className="text-[10px] text-muted-foreground uppercase font-bold">Top Rated</span>
+           <span className="text-[10px] text-muted-foreground uppercase font-bold">Verified Artisan</span>
         </div>
       </header>
 
-      {/* Stats Quick View */}
-      <div className="grid grid-cols-2 gap-3 mb-6">
-         <Card className="bg-white/50 border-none shadow-sm">
-            <CardContent className="p-4 flex flex-col items-center justify-center">
-               <TrendingUp className="h-4 w-4 text-green-500 mb-1" />
-               <span className="text-xl font-black text-primary">$450</span>
-               <span className="text-[9px] text-muted-foreground uppercase font-bold">This Week</span>
-            </CardContent>
-         </Card>
-         <Card className="bg-white/50 border-none shadow-sm">
-            <CardContent className="p-4 flex flex-col items-center justify-center">
-               <CheckCircle2 className="h-4 w-4 text-primary mb-1" />
-               <span className="text-xl font-black text-primary">3</span>
-               <span className="text-[9px] text-muted-foreground uppercase font-bold">Active Jobs</span>
-            </CardContent>
-         </Card>
-      </div>
+      {/* Financial Summary Card (Integrated into Dashboard) */}
+      <Link href="/earnings">
+        <Card className="bg-primary text-white border-none shadow-xl rounded-[2rem] overflow-hidden mb-8 group cursor-pointer active:scale-[0.98] transition-transform">
+          <CardContent className="p-6">
+            <div className="flex justify-between items-start mb-4">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-widest opacity-80">Weekly Earnings</span>
+                <div className="text-4xl font-black mt-1">$1,240.50</div>
+              </div>
+              <div className="h-10 w-10 bg-white/20 rounded-full flex items-center justify-center group-hover:bg-white/30 transition-colors">
+                <TrendingUp className="h-5 w-5" />
+              </div>
+            </div>
+            <div className="flex items-center gap-2 text-xs font-bold bg-white/10 px-3 py-2 rounded-xl w-fit">
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              Next Payout: Friday
+              <ArrowRight className="h-3 w-3 ml-2" />
+            </div>
+          </CardContent>
+        </Card>
+      </Link>
 
-      <div className="mb-6">
-        <Card className="bg-primary/5 border-primary/20 shadow-xl shadow-primary/5">
+      <div className="mb-8">
+        <Card className="bg-accent/10 border-accent/30 shadow-sm">
           <CardHeader className="pb-2">
             <CardTitle className="text-lg flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-accent" />
+              <Sparkles className="h-5 w-5 text-primary" />
               AI Lead Matcher
             </CardTitle>
-            <CardDescription className="text-xs">Find jobs that fit your specialized skills.</CardDescription>
+            <CardDescription className="text-xs">Find jobs optimized for your expertise.</CardDescription>
           </CardHeader>
           <CardContent>
             <Button 
@@ -147,7 +140,7 @@ export default function ProviderDashboard() {
               disabled={matching}
               className="w-full bg-primary hover:bg-primary/90 rounded-xl"
             >
-              {matching ? "Analyzing leads..." : "Find Best Leads"}
+              {matching ? "Analyzing leads..." : "Source Best Matches"}
             </Button>
           </CardContent>
         </Card>
@@ -155,166 +148,44 @@ export default function ProviderDashboard() {
 
       <Tabs defaultValue="leads" className="w-full">
         <TabsList className="grid w-full grid-cols-2 bg-muted/50 p-1 rounded-xl">
-          <TabsTrigger value="leads" className="rounded-lg">New Leads</TabsTrigger>
-          <TabsTrigger value="active" className="rounded-lg">My Active</TabsTrigger>
+          <TabsTrigger value="leads" className="rounded-lg">Job Hub</TabsTrigger>
+          <TabsTrigger value="active" className="rounded-lg">My Jobs</TabsTrigger>
         </TabsList>
         
         <TabsContent value="leads" className="mt-6 space-y-4">
-          {matches.length > 0 && (
-            <div className="space-y-4 mb-8">
-              <h3 className="text-xs font-bold uppercase tracking-widest text-primary flex items-center gap-2">
-                <TrendingUp className="h-3 w-3" /> AI Recommended
-              </h3>
-              {matches.map((match) => {
-                const job = MOCK_JOBS.find(j => j.id === match.jobId)
-                if (!job) return null
-                return (
-                  <Card key={match.jobId} className="border-accent ring-1 ring-accent/20 bg-accent/5">
-                    <CardHeader className="pb-2">
-                      <div className="flex justify-between items-start">
-                        <Badge variant="secondary" className="bg-accent text-accent-foreground text-[10px] px-2 py-0">
-                          {match.matchScore}% Score
-                        </Badge>
-                        <span className="text-sm font-bold text-primary">{job.budget}</span>
-                      </div>
-                      <CardTitle className="text-lg font-headline mt-2">{job.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-3">
-                      <p className="text-xs text-muted-foreground bg-white/80 p-3 rounded-xl italic border border-accent/10">
-                        "{match.matchReason}"
-                      </p>
-                      <div className="flex items-center gap-4 text-[10px] text-muted-foreground font-bold uppercase">
-                        <div className="flex items-center gap-1"><MapPin className="h-3 w-3" /> {job.location}</div>
-                        <div className="flex items-center gap-1"><Clock className="h-3 w-3" /> {job.urgency}</div>
-                      </div>
-                      <Button className="w-full mt-2 h-10 rounded-xl" onClick={() => handleViewDetails(job)}>View Recommendation</Button>
-                    </CardContent>
-                  </Card>
-                )
-              })}
-            </div>
-          )}
-
-          <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Public Job Board</h3>
-          {MOCK_JOBS.map((job) => (
-            <Card key={job.id} className="border-border/50 shadow-sm hover:shadow-md transition-all">
-              <CardHeader className="pb-2">
-                <div className="flex justify-between items-start">
-                  <Badge variant="outline" className="border-primary/20 text-primary text-[10px] uppercase font-bold">New</Badge>
-                  <span className="text-sm font-bold text-primary">{job.budget}</span>
-                </div>
-                <CardTitle className="text-lg font-headline mt-2">{job.title}</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-sm text-muted-foreground line-clamp-2">{job.description}</p>
-                <div className="flex flex-wrap gap-2">
-                  {job.requiredSkills.map(s => <Badge key={s} variant="secondary" className="text-[9px] px-2 py-0 bg-muted">{s}</Badge>)}
-                </div>
-                <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                  <div className="flex items-center gap-1"><MapPin className="h-3 w-3" /> {job.location}</div>
-                  <div className="flex items-center gap-1"><Clock className="h-3 w-3" /> {job.urgency}</div>
-                </div>
-                <Button 
-                  variant="outline" 
-                  className="w-full h-10 rounded-xl border-primary/20 text-primary hover:bg-primary/5"
-                  onClick={() => handleViewDetails(job)}
-                >
-                  View Details
-                </Button>
-              </CardContent>
-            </Card>
-          ))}
+          {matches.map((match) => {
+            const job = MOCK_JOBS.find(j => j.id === match.jobId)
+            if (!job) return null
+            return (
+              <Card key={match.jobId} className="border-accent ring-1 ring-accent/20 bg-accent/5">
+                <CardHeader className="pb-2">
+                  <div className="flex justify-between items-start">
+                    <Badge variant="secondary" className="bg-accent text-accent-foreground text-[10px] px-2 py-0">
+                      {match.matchScore}% Match
+                    </Badge>
+                    <span className="text-sm font-bold text-primary">{job.budget}</span>
+                  </div>
+                  <CardTitle className="text-lg font-headline mt-2">{job.title}</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <p className="text-xs text-muted-foreground bg-white/80 p-3 rounded-xl italic border border-accent/10">
+                    "{match.matchReason}"
+                  </p>
+                  <Button className="w-full mt-2 h-10 rounded-xl" onClick={() => { setSelectedJob(job); setIsDetailOpen(true); }}>View Lead</Button>
+                </CardContent>
+              </Card>
+            )
+          })}
         </TabsContent>
 
         <TabsContent value="active" className="mt-6">
-          <div className="text-center py-20 space-y-3 bg-muted/20 rounded-[2.5rem]">
-            <div className="bg-white w-20 h-20 rounded-full flex items-center justify-center mx-auto shadow-sm">
-              <Briefcase className="h-10 w-10 text-muted-foreground" />
-            </div>
+          <div className="text-center py-20 bg-muted/20 rounded-[2.5rem]">
+            <Briefcase className="h-10 w-10 text-muted-foreground mx-auto mb-3" />
             <h3 className="font-bold text-primary">No active jobs</h3>
-            <p className="text-xs text-muted-foreground max-w-[200px] mx-auto">Toggle your status to "Online" and sources leads to see them here.</p>
-            <Button variant="outline" className="mt-4 rounded-xl border-primary/20">Source Leads</Button>
+            <p className="text-xs text-muted-foreground max-w-[200px] mx-auto">Source leads or toggle "Online" status to find work.</p>
           </div>
         </TabsContent>
       </Tabs>
-
-      {/* Job Details Dialog */}
-      <Dialog open={isDetailOpen} onOpenChange={setIsDetailOpen}>
-        <DialogContent className="sm:max-w-[425px] rounded-[2rem] border-none shadow-2xl p-0 overflow-hidden">
-          {selectedJob && (
-            <>
-              <div className="bg-primary/5 p-6 pb-4">
-                <DialogHeader>
-                  <div className="flex items-center gap-2 text-primary mb-2">
-                    <Info className="h-4 w-4" />
-                    <span className="text-[10px] font-bold uppercase tracking-widest">Lead Details</span>
-                  </div>
-                  <DialogTitle className="font-headline text-2xl text-primary leading-tight">
-                    {selectedJob.title}
-                  </DialogTitle>
-                  <DialogDescription className="text-xs mt-1">
-                    Verified Job • 0.4km away
-                  </DialogDescription>
-                </DialogHeader>
-              </div>
-              
-              <div className="p-6 space-y-6">
-                <div className="space-y-2">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">AI Refined Request</h4>
-                  <p className="text-sm text-foreground/80 leading-relaxed bg-muted/30 p-4 rounded-2xl">
-                    {selectedJob.description}
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-1">
-                    <h4 className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Proposed Budget</h4>
-                    <div className="flex items-center gap-1.5 text-primary">
-                      <DollarSign className="h-3.5 w-3.5" />
-                      <span className="font-bold text-sm">{selectedJob.budget}</span>
-                    </div>
-                  </div>
-                  <div className="space-y-1">
-                    <h4 className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Client Urgency</h4>
-                    <div className="flex items-center gap-1.5 text-primary">
-                      <Clock className="h-3.5 w-3.5" />
-                      <span className="font-bold text-sm">{selectedJob.urgency}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <h4 className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Location</h4>
-                  <div className="flex items-start gap-2 text-sm">
-                    <MapPin className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                    <span>{selectedJob.location}</span>
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <h4 className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Required Skills</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {selectedJob.requiredSkills.map((skill: string) => (
-                      <Badge key={skill} variant="secondary" className="bg-muted text-[10px] px-2 py-0.5">
-                        {skill}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <DialogFooter className="p-6 pt-0 flex flex-col gap-2 sm:flex-col">
-                <Button className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 text-white font-bold shadow-lg shadow-primary/20">
-                  Send Proposal / Quote
-                </Button>
-                <Button variant="ghost" className="w-full h-12 rounded-xl gap-2 text-muted-foreground">
-                  <MessageSquare className="h-4 w-4" /> Chat with Client
-                </Button>
-              </DialogFooter>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
 
       <Navigation />
     </div>

@@ -1,525 +1,71 @@
+
 {
   "entities": {
     "UserProfile": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "UserProfile",
       "type": "object",
-      "description": "Represents a user account in the system, either a customer seeking services or a service provider offering them, or both. Authentication is handled externally.",
+      "description": "Represents a user account in the system.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the UserProfile entity."
-        },
-        "email": {
-          "type": "string",
-          "description": "The user's primary email address.",
-          "format": "email"
-        },
-        "firstName": {
-          "type": "string",
-          "description": "The first name of the user."
-        },
-        "lastName": {
-          "type": "string",
-          "description": "The last name of the user."
-        },
-        "phoneNumber": {
-          "type": "string",
-          "description": "The user's contact phone number."
-        },
-        "dateJoined": {
-          "type": "string",
-          "description": "The timestamp when the user registered on the platform.",
-          "format": "date-time"
-        },
-        "lastLogin": {
-          "type": "string",
-          "description": "The timestamp of the user's most recent login.",
-          "format": "date-time"
-        },
-        "profileImageUrl": {
-          "type": "string",
-          "description": "URL to the user's profile picture.",
-          "format": "uri"
-        },
-        "isServiceProvider": {
-          "type": "boolean",
-          "description": "A flag indicating if this user has an associated ServiceProviderProfile."
-        },
-        "currentLatitude": {
-          "type": "number",
-          "description": "The user's current geographical latitude for location-based services."
-        },
-        "currentLongitude": {
-          "type": "number",
-          "description": "The user's current geographical longitude for location-based services."
-        },
-        "address": {
-          "type": "string",
-          "description": "The user's primary physical address."
-        }
+        "id": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "dateJoined": { "type": "string", "format": "date-time" },
+        "isServiceProvider": { "type": "boolean" },
+        "profileImageUrl": { "type": "string", "format": "uri" }
       },
-      "required": [
-        "id",
-        "email",
-        "firstName",
-        "lastName",
-        "dateJoined",
-        "isServiceProvider"
-      ]
-    },
-    "ServiceCategory": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "ServiceCategory",
-      "type": "object",
-      "description": "Defines the different types of services available on the Mazheti platform (e.g., Plumber, Painter).",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the ServiceCategory entity."
-        },
-        "name": {
-          "type": "string",
-          "description": "The human-readable name of the service category (e.g., 'Plumbing', 'Electrical')."
-        },
-        "description": {
-          "type": "string",
-          "description": "A brief explanation of the services included within this category."
-        },
-        "iconUrl": {
-          "type": "string",
-          "description": "URL to an icon image representing this service category.",
-          "format": "uri"
-        }
-      },
-      "required": [
-        "id",
-        "name",
-        "description"
-      ]
+      "required": ["id", "email", "firstName", "lastName", "isServiceProvider"]
     },
     "ServiceProviderProfile": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "ServiceProviderProfile",
       "type": "object",
-      "description": "Stores detailed information specific to a user who provides services.",
+      "description": "Details for service providers.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the ServiceProviderProfile entity."
-        },
-        "userId": {
-          "type": "string",
-          "description": "Reference to the associated UserProfile. (Relationship: UserProfile 1:1 ServiceProviderProfile)"
-        },
-        "bio": {
-          "type": "string",
-          "description": "A biographical summary or description of the provider's skills and services."
-        },
-        "averageRating": {
-          "type": "number",
-          "description": "The calculated average rating received by the service provider from reviews."
-        },
-        "reviewCount": {
-          "type": "number",
-          "description": "The total number of reviews received by the service provider."
-        },
-        "isAvailable": {
-          "type": "boolean",
-          "description": "Indicates the current availability status of the service provider for new jobs."
-        },
-        "serviceAreaRadiusKm": {
-          "type": "number",
-          "description": "The maximum distance in kilometers the service provider is willing to travel for a job."
-        },
-        "yearsOfExperience": {
-          "type": "number",
-          "description": "The number of years of professional experience in their service fields."
-        },
-        "companyName": {
-          "type": "string",
-          "description": "The name of the company or business associated with the service provider (optional)."
-        },
-        "profileHeaderImageUrl": {
-          "type": "string",
-          "description": "URL to a header image displayed on the provider's profile page.",
-          "format": "uri"
-        },
-        "categoryIds": {
-          "type": "array",
-          "description": "References to the ServiceCategories this provider specializes in. (Relationship: ServiceProviderProfile N:N ServiceCategory)",
-          "items": {
-            "type": "string"
-          }
-        }
+        "userId": { "type": "string" },
+        "bio": { "type": "string" },
+        "trade": { "type": "string", "enum": ["Plumber", "Electrician", "Painter", "Welder", "Gardener"] },
+        "averageRating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "isAvailable": { "type": "boolean" },
+        "verifiedBadge": { "type": "boolean" }
       },
-      "required": [
-        "id",
-        "userId",
-        "bio",
-        "averageRating",
-        "reviewCount",
-        "isAvailable",
-        "categoryIds"
-      ]
+      "required": ["userId", "trade", "averageRating", "reviewCount", "isAvailable"]
     },
     "ServiceOffering": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "ServiceOffering",
       "type": "object",
-      "description": "Represents a specific service offered by a provider, potentially with pricing and details.",
+      "description": "Standard bookable services in the Pro's Catalog.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the ServiceOffering entity."
-        },
-        "serviceProviderProfileId": {
-          "type": "string",
-          "description": "Reference to the ServiceProviderProfile offering this service. (Relationship: ServiceProviderProfile 1:N ServiceOffering)"
-        },
-        "serviceCategoryId": {
-          "type": "string",
-          "description": "Reference to the general ServiceCategory this offering falls under. (Relationship: ServiceCategory 1:N ServiceOffering)"
-        },
-        "description": {
-          "type": "string",
-          "description": "A specific description of how this provider offers the service."
-        },
-        "basePrice": {
-          "type": "number",
-          "description": "The base price for this service offering."
-        },
-        "unit": {
-          "type": "string",
-          "description": "The unit of pricing (e.g., 'per hour', 'fixed price', 'per job')."
-        },
-        "estimatedDurationHours": {
-          "type": "number",
-          "description": "Estimated duration for the service in hours."
-        }
+        "id": { "type": "string" },
+        "providerId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "basePrice": { "type": "number" },
+        "pricingModel": { "type": "string", "enum": ["Fixed", "Starting At", "Hourly"] }
       },
-      "required": [
-        "id",
-        "serviceProviderProfileId",
-        "serviceCategoryId",
-        "description",
-        "basePrice",
-        "unit"
-      ]
+      "required": ["id", "providerId", "name", "basePrice", "pricingModel"]
     },
-    "Job": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Job",
+    "PortfolioProject": {
+      "title": "PortfolioProject",
       "type": "object",
-      "description": "Represents a request for a service posted by a customer, awaiting acceptance by a provider.",
+      "description": "A 'Project Drop' showing proof of work.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Job entity."
-        },
-        "customerId": {
-          "type": "string",
-          "description": "Reference to the UserProfile (customer) who posted this job request. (Relationship: UserProfile 1:N Job)"
-        },
-        "serviceCategoryId": {
-          "type": "string",
-          "description": "Reference to the ServiceCategory that this job request belongs to. (Relationship: ServiceCategory 1:N Job)"
-        },
-        "title": {
-          "type": "string",
-          "description": "A short, descriptive title for the job."
-        },
-        "description": {
-          "type": "string",
-          "description": "A detailed description of the work required for the job."
-        },
-        "status": {
-          "type": "string",
-          "description": "The current lifecycle status of the job (e.g., 'posted', 'matched', 'accepted', 'in_progress', 'completed', 'cancelled', 'pending_payment')."
-        },
-        "postDate": {
-          "type": "string",
-          "description": "The timestamp when the job request was created.",
-          "format": "date-time"
-        },
-        "startDate": {
-          "type": "string",
-          "description": "The requested or actual start date/time for the job.",
-          "format": "date-time"
-        },
-        "endDate": {
-          "type": "string",
-          "description": "The requested or actual end date/time for the job.",
-          "format": "date-time"
-        },
-        "budget": {
-          "type": "number",
-          "description": "The customer's proposed budget for the job."
-        },
-        "jobLatitude": {
-          "type": "number",
-          "description": "The geographical latitude of the job's location."
-        },
-        "jobLongitude": {
-          "type": "number",
-          "description": "The geographical longitude of the job's location."
-        },
-        "address": {
-          "type": "string",
-          "description": "The full physical address where the service is to be performed."
-        },
-        "acceptedServiceProviderProfileId": {
-          "type": "string",
-          "description": "Reference to the ServiceProviderProfile who has accepted this job. (Relationship: ServiceProviderProfile 1:N Job)"
-        },
-        "agreedPrice": {
-          "type": "number",
-          "description": "The final price agreed upon between the customer and the service provider for the job."
-        }
+        "id": { "type": "string" },
+        "providerId": { "type": "string" },
+        "catalogServiceId": { "type": "string", "description": "Optional link to a Catalog service." },
+        "beforeImageUrl": { "type": "string", "format": "uri" },
+        "afterImageUrl": { "type": "string", "format": "uri" },
+        "aiDescription": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "location": { "type": "string" }
       },
-      "required": [
-        "id",
-        "customerId",
-        "serviceCategoryId",
-        "title",
-        "description",
-        "status",
-        "postDate",
-        "jobLatitude",
-        "jobLongitude",
-        "address"
-      ]
-    },
-    "Review": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Review",
-      "type": "object",
-      "description": "Contains a rating and textual feedback provided by a user for a completed service.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Review entity."
-        },
-        "jobId": {
-          "type": "string",
-          "description": "Reference to the Job for which this review was submitted. (Relationship: Job 1:N Review)"
-        },
-        "reviewerUserId": {
-          "type": "string",
-          "description": "Reference to the UserProfile who submitted the review. (Relationship: UserProfile 1:N Review)"
-        },
-        "reviewedServiceProviderProfileId": {
-          "type": "string",
-          "description": "Reference to the ServiceProviderProfile that is being reviewed. (Relationship: ServiceProviderProfile 1:N Review)"
-        },
-        "rating": {
-          "type": "number",
-          "description": "The numerical rating given by the reviewer (e.g., on a scale of 1 to 5)."
-        },
-        "comment": {
-          "type": "string",
-          "description": "The written feedback or comment provided by the reviewer."
-        },
-        "reviewDate": {
-          "type": "string",
-          "description": "The timestamp when the review was submitted.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "jobId",
-        "reviewerUserId",
-        "reviewedServiceProviderProfileId",
-        "rating",
-        "comment",
-        "reviewDate"
-      ]
-    },
-    "PaymentTransaction": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "PaymentTransaction",
-      "type": "object",
-      "description": "Records details of financial transactions processed within the app for services.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the PaymentTransaction entity."
-        },
-        "jobId": {
-          "type": "string",
-          "description": "Reference to the Job that this payment transaction is for. (Relationship: Job 1:N PaymentTransaction)"
-        },
-        "payerUserId": {
-          "type": "string",
-          "description": "Reference to the UserProfile (customer) initiating the payment. (Relationship: UserProfile 1:N PaymentTransaction)"
-        },
-        "payeeServiceProviderProfileId": {
-          "type": "string",
-          "description": "Reference to the ServiceProviderProfile receiving the payment. (Relationship: ServiceProviderProfile 1:N PaymentTransaction)"
-        },
-        "amount": {
-          "type": "number",
-          "description": "The monetary amount of the transaction."
-        },
-        "currency": {
-          "type": "string",
-          "description": "The currency code for the transaction amount (e.g., 'USD', 'EUR')."
-        },
-        "transactionDate": {
-          "type": "string",
-          "description": "The timestamp when the transaction was processed.",
-          "format": "date-time"
-        },
-        "status": {
-          "type": "string",
-          "description": "The current status of the payment transaction (e.g., 'pending', 'completed', 'failed', 'refunded')."
-        },
-        "paymentMethod": {
-          "type": "string",
-          "description": "The method used for the payment (e.g., 'credit_card', 'mobile_money', 'bank_transfer')."
-        },
-        "referenceNumber": {
-          "type": "string",
-          "description": "An external reference or transaction ID provided by the payment gateway."
-        }
-      },
-      "required": [
-        "id",
-        "jobId",
-        "payerUserId",
-        "payeeServiceProviderProfileId",
-        "amount",
-        "currency",
-        "transactionDate",
-        "status"
-      ]
-    },
-    "Conversation": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Conversation",
-      "type": "object",
-      "description": "Represents a private messaging session between users, potentially linked to a job.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Conversation entity."
-        },
-        "jobId": {
-          "type": "string",
-          "description": "Optional reference to a Job if the conversation is related to a specific service request. (Relationship: Job 0:1 Conversation)"
-        },
-        "participantUserIds": {
-          "type": "array",
-          "description": "An array of UserProfile IDs participating in this conversation. (Relationship: UserProfile N:N Conversation)",
-          "items": {
-            "type": "string"
-          }
-        },
-        "lastMessageDate": {
-          "type": "string",
-          "description": "The timestamp of the most recent message sent in this conversation.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "participantUserIds",
-        "lastMessageDate"
-      ]
-    },
-    "Message": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Message",
-      "type": "object",
-      "description": "Represents a single message sent within a conversation.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Message entity."
-        },
-        "conversationId": {
-          "type": "string",
-          "description": "Reference to the Conversation this message belongs to. (Relationship: Conversation 1:N Message)"
-        },
-        "senderUserId": {
-          "type": "string",
-          "description": "Reference to the UserProfile who sent this message. (Relationship: UserProfile 1:N Message)"
-        },
-        "content": {
-          "type": "string",
-          "description": "The textual content of the message."
-        },
-        "timestamp": {
-          "type": "string",
-          "description": "The timestamp when the message was sent.",
-          "format": "date-time"
-        },
-        "isRead": {
-          "type": "boolean",
-          "description": "A flag indicating whether the message has been read by its recipient(s)."
-        }
-      },
-      "required": [
-        "id",
-        "conversationId",
-        "senderUserId",
-        "content",
-        "timestamp"
-      ]
-    },
-    "NotificationPreference": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "NotificationPreference",
-      "type": "object",
-      "description": "Stores user-specific settings and preferences for receiving various types of notifications.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the NotificationPreference entity."
-        },
-        "userId": {
-          "type": "string",
-          "description": "Reference to the UserProfile to whom these preferences belong. (Relationship: UserProfile 1:1 NotificationPreference)"
-        },
-        "enableJobNotifications": {
-          "type": "boolean",
-          "description": "A flag to enable or disable pop-up notifications for new job opportunities."
-        },
-        "enableChatNotifications": {
-          "type": "boolean",
-          "description": "A flag to enable or disable notifications for new messages in conversations."
-        },
-        "enableReviewNotifications": {
-          "type": "boolean",
-          "description": "A flag to enable or disable notifications when a user receives a new review."
-        },
-        "preferredDistanceKm": {
-          "type": "number",
-          "description": "The preferred maximum distance in kilometers for filtering job notifications based on proximity."
-        },
-        "subscribedCategoryIds": {
-          "type": "array",
-          "description": "References to ServiceCategories for which the user wishes to receive job notifications. (Relationship: ServiceCategory N:N NotificationPreference)",
-          "items": {
-            "type": "string"
-          }
-        }
-      },
-      "required": [
-        "id",
-        "userId",
-        "enableJobNotifications",
-        "enableChatNotifications",
-        "enableReviewNotifications"
-      ]
+      "required": ["id", "providerId", "afterImageUrl", "aiDescription", "timestamp"]
     }
   },
   "auth": {
-    "providers": [
-      "password",
-      "anonymous"
-    ]
+    "providers": ["password", "anonymous"]
   },
   "firestore": {
     "structure": [
@@ -527,171 +73,34 @@
         "path": "/users/{userId}",
         "definition": {
           "entityName": "UserProfile",
-          "schema": {
-            "$ref": "#/backend/entities/UserProfile"
-          },
-          "description": "Stores individual user profiles, where the document ID matches the user's unique ID (request.auth.uid). Access is restricted to the owning user and potentially administrators. Includes 'id' field matching 'userId' for rule simplicity.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "Unique identifier for the user, typically derived from Firebase Authentication (request.auth.uid)."
-            }
-          ]
+          "schema": { "$ref": "#/backend/entities/UserProfile" },
+          "description": "User profile data."
         }
       },
       {
         "path": "/users/{userId}/serviceProviderProfile",
         "definition": {
           "entityName": "ServiceProviderProfile",
-          "schema": {
-            "$ref": "#/backend/entities/ServiceProviderProfile"
-          },
-          "description": "Stores the ServiceProviderProfile for the parent user. This is a 1:1 relationship, so the document ID for this subcollection is a fixed string 'serviceProviderProfile'. The 'id' field within the document aligns with the parent 'userId'. Includes denormalized 'userId' for authorization rules.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "Unique identifier for the user who is a service provider."
-            }
-          ]
+          "schema": { "$ref": "#/backend/entities/ServiceProviderProfile" },
+          "description": "Provider-specific data."
         }
       },
       {
-        "path": "/users/{userId}/serviceProviderProfile/serviceOfferings/{serviceOfferingId}",
+        "path": "/users/{userId}/catalog/{serviceId}",
         "definition": {
           "entityName": "ServiceOffering",
-          "schema": {
-            "$ref": "#/backend/entities/ServiceOffering"
-          },
-          "description": "Lists specific services offered by a service provider, nested under their profile. Ownership is tied to the parent user/service provider. Includes denormalized 'serviceProviderProfileId' (which matches the parent 'userId') for authorization independence.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "Unique identifier for the user (service provider) who offers this service."
-            },
-            {
-              "name": "serviceOfferingId",
-              "description": "Unique identifier for a specific service offering."
-            }
-          ]
+          "schema": { "$ref": "#/backend/entities/ServiceOffering" },
+          "description": "Standard bookable services."
         }
       },
       {
-        "path": "/users/{userId}/notificationPreferences",
+        "path": "/portfolioProjects/{projectId}",
         "definition": {
-          "entityName": "NotificationPreference",
-          "schema": {
-            "$ref": "#/backend/entities/NotificationPreference"
-          },
-          "description": "Stores a single set of notification preferences for the parent user. This is a 1:1 relationship, so the document ID for this subcollection is a fixed string 'notificationPreferences'. The 'id' field within the document aligns with the parent 'userId'. Includes denormalized 'userId' for authorization rules.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "Unique identifier for the user whose notification preferences are stored."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/serviceCategories/{categoryId}",
-        "definition": {
-          "entityName": "ServiceCategory",
-          "schema": {
-            "$ref": "#/backend/entities/ServiceCategory"
-          },
-          "description": "Defines global, static service categories. Read access is public, while write access should be restricted to application administrators.",
-          "params": [
-            {
-              "name": "categoryId",
-              "description": "Unique identifier for a service category."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/jobs/{jobId}",
-        "definition": {
-          "entityName": "Job",
-          "schema": {
-            "$ref": "#/backend/entities/Job"
-          },
-          "description": "Represents job requests posted by customers. Access is collaborative between the customer and the accepted service provider. Includes denormalized 'customerId' and 'acceptedServiceProviderProfileId' (which is the service provider's userId) for authorization independence. Supports QAPs for listing jobs by owner or accepted provider.",
-          "params": [
-            {
-              "name": "jobId",
-              "description": "Unique identifier for the job request."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/reviews/{reviewId}",
-        "definition": {
-          "entityName": "Review",
-          "schema": {
-            "$ref": "#/backend/entities/Review"
-          },
-          "description": "Contains ratings and feedback for completed jobs. Access is granted to the reviewer and the reviewed service provider. Includes denormalized 'reviewerUserId' and 'reviewedServiceProviderProfileId' (service provider's userId) for authorization independence. Supports QAPs for listing reviews by reviewer or reviewed provider.",
-          "params": [
-            {
-              "name": "reviewId",
-              "description": "Unique identifier for the review."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/paymentTransactions/{transactionId}",
-        "definition": {
-          "entityName": "PaymentTransaction",
-          "schema": {
-            "$ref": "#/backend/entities/PaymentTransaction"
-          },
-          "description": "Records financial transactions. Access is granted to the payer and the payee service provider. Includes denormalized 'payerUserId' and 'payeeServiceProviderProfileId' (service provider's userId) for authorization independence. Supports QAPs for listing transactions by payer or payee.",
-          "params": [
-            {
-              "name": "transactionId",
-              "description": "Unique identifier for the payment transaction."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/conversations/{conversationId}",
-        "definition": {
-          "entityName": "Conversation",
-          "schema": {
-            "$ref": "#/backend/entities/Conversation"
-          },
-          "description": "Manages private messaging sessions. Access is granted to all participating users. Includes denormalized 'participantUserIds' (an array of UIDs) for authorization independence. Supports QAPs for listing conversations a user is part of.",
-          "params": [
-            {
-              "name": "conversationId",
-              "description": "Unique identifier for the conversation."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/conversations/{conversationId}/messages/{messageId}",
-        "definition": {
-          "entityName": "Message",
-          "schema": {
-            "$ref": "#/backend/entities/Message"
-          },
-          "description": "Stores individual messages within a conversation. Access is inherited from the parent conversation's participants. CRITICAL: Includes denormalized 'participantUserIds' from the parent Conversation for Authorization Independence. The 'senderUserId' is also present in the document.",
-          "params": [
-            {
-              "name": "conversationId",
-              "description": "ID of the parent conversation."
-            },
-            {
-              "name": "messageId",
-              "description": "Unique identifier for the message."
-            }
-          ]
+          "entityName": "PortfolioProject",
+          "schema": { "$ref": "#/backend/entities/PortfolioProject" },
+          "description": "Public portfolio items."
         }
       }
-    ],
-    "reasoning": "The Firestore data structure for Mazheti Services is designed with a strong emphasis on Authorization Independence, Structural Segregation, and consistent Access Modeling to ensure robust security, scalability, and debuggability. All critical authorization fields are denormalized into the documents themselves, eliminating the need for `get()` calls in security rules, which is paramount for atomic operations and rule simplicity.\n\n**Authorization Independence:**\n*   For global collaborative data like `/jobs/{jobId}`, `/reviews/{reviewId}`, `/paymentTransactions/{transactionId}`, and `/conversations/{conversationId}`, relevant user IDs (e.g., `customerId`, `acceptedServiceProviderProfileId`, `reviewerUserId`, `reviewedServiceProviderProfileId`, `payerUserId`, `payeeServiceProviderProfileId`, `participantUserIds`) are explicitly stored within each document. This allows security rules to evaluate access based solely on the `request.auth.uid` against these denormalized fields, ensuring direct, atomic authorization checks.\n*   For `/conversations/{conversationId}/messages/{messageId}`, the `participantUserIds` list from the parent `Conversation` is denormalized into each `Message` document. This is critical for message-level authorization without requiring a `get()` operation on the parent conversation.\n*   For user-owned hierarchical data (`/users/{userId}/...`), the `userId` in the path explicitly grants ownership and simplifies rules, making denormalization within these subcollections less complex as the parent `userId` is implicit in the path.\n\n**Structural Segregation and QAPs (Rules are not Filters):**\n*   **Private User Data:** User-specific data like `UserProfile`, `ServiceProviderProfile`, `ServiceOfferings`, and `NotificationPreference` are organized under `/users/{userId}/...`. This structural segregation clearly defines private data owned by `request.auth.uid` and enables efficient `list` operations for a user's own data (`/users/{uid}/jobs` for their posted jobs, if we had gone with nested jobs, but we used top-level `/jobs` for broader access, explained below).\n*   **Global Public Data:** `ServiceCategory` is a top-level collection (`/serviceCategories/{categoryId}`) with public read access. This ensures that a user can `list` all available categories without requiring authentication, directly supporting UI features like 'Service Provider Search & Filtering'.\n*   **Collaborative/Searchable Data:**\n    *   `/jobs/{jobId}`: This top-level collection is designed for QAPs. Service providers can query for 'posted' jobs filtered by `serviceCategoryId`, geographical location (`jobLatitude`, `jobLongitude`), and status. Customers can query for jobs where `customerId == request.auth.uid`. Rules prevent unauthorized listing or access to specific job documents.\n    *   `/reviews/{reviewId}` and `/paymentTransactions/{transactionId}`: These are top-level collections allowing for efficient queries to fetch all reviews for a specific `reviewedServiceProviderProfileId` or all payments for a `payerUserId`/`payeeServiceProviderProfileId`.\n    *   `/conversations/{conversationId}`: This top-level collection allows a user to query for all conversations they are a part of by checking `request.auth.uid in resource.data.participantUserIds`.\n\n**Authentication Baseline:**\nAs per the user request, all read/write operations for user-specific and collaborative data will first check if `request.auth != null` (user is signed in or signed up) before applying any role-specific authorization logic.\n\nThis architecture prioritizes flattened data structures with denormalized authorization fields where collaborative access is required, and strict hierarchical ownership for private user data, creating a highly secure, performant, and maintainable Firestore database."
+    ]
   }
 }
