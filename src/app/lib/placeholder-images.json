@@ -1,3 +1,4 @@
+
 {
   "placeholderImages": [
     {
@@ -35,6 +36,18 @@
       "description": "Skilled artisan working",
       "imageUrl": "https://picsum.photos/seed/hero/1200/600",
       "imageHint": "craftsman workshop"
+    },
+    {
+      "id": "landing-hero",
+      "description": "Premium service landing hero",
+      "imageUrl": "https://picsum.photos/seed/landing/1200/800",
+      "imageHint": "modern interior"
+    },
+    {
+      "id": "feature-match",
+      "description": "AI matching visualization",
+      "imageUrl": "https://picsum.photos/seed/match/600/400",
+      "imageHint": "tech connect"
     }
   ]
 }
