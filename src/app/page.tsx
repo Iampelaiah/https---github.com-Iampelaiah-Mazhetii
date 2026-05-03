@@ -26,21 +26,21 @@ const providers = [
     category: "Plumber",
     rating: 4.8,
     reviews: 124,
-    distance: "1.2 km",
-    image: "https://picsum.photos/seed/p1/400/300",
-    lat: 35,
-    lng: 45
+    distance: "0.4 km",
+    image: "https://picsum.photos/seed/u1/100/100",
+    lat: 30,
+    lng: 25
   },
   {
     id: "p2",
-    name: "Golden Brushes",
+    name: "Maria's Paints",
     category: "Painter",
     rating: 4.9,
     reviews: 86,
-    distance: "2.5 km",
-    image: "https://picsum.photos/seed/p2/400/300",
-    lat: 55,
-    lng: 65
+    distance: "0.6 km",
+    image: "https://picsum.photos/seed/u2/100/100",
+    lat: 65,
+    lng: 60
   },
   {
     id: "p3",
@@ -49,9 +49,9 @@ const providers = [
     rating: 4.7,
     reviews: 210,
     distance: "0.8 km",
-    image: "https://picsum.photos/seed/p3/400/300",
+    image: "https://picsum.photos/seed/u3/100/100",
     lat: 25,
-    lng: 25
+    lng: 75
   },
 ]
 
@@ -111,39 +111,56 @@ export default function Home() {
         <section className="flex-1 relative px-6 py-2">
           <div className="h-full w-full rounded-[2.5rem] overflow-hidden shadow-2xl relative border border-white/20">
             {/* Mock Map Background */}
-            <div className="absolute inset-0 bg-[#f8f9fb]" style={{ backgroundImage: "radial-gradient(hsl(var(--primary)) 0.5px, transparent 0.5px)", backgroundSize: "24px 24px", opacity: 0.15 }}></div>
+            <div className="absolute inset-0 bg-[#F7F3F1]" style={{ 
+              backgroundImage: "radial-gradient(#A86F5C 0.5px, transparent 0.5px)", 
+              backgroundSize: "32px 32px", 
+              opacity: 0.2 
+            }}></div>
             
             {/* Map Decorative Elements */}
-            <svg className="absolute inset-0 w-full h-full opacity-5 pointer-events-none">
-              <path d="M0 100 Q 150 50 300 150 T 600 100" fill="none" stroke="currentColor" strokeWidth="2" className="text-primary" />
-              <circle cx="50%" cy="50%" r="100" fill="none" stroke="currentColor" strokeWidth="1" className="text-primary" strokeDasharray="4 4" />
+            <svg className="absolute inset-0 w-full h-full opacity-10 pointer-events-none">
+              <path d="M0 150 Q 150 50 300 250 T 600 150" fill="none" stroke="#A86F5C" strokeWidth="2" />
+              <path d="M100 0 Q 250 150 50 300 T 200 600" fill="none" stroke="#A86F5C" strokeWidth="1.5" />
             </svg>
 
-            {/* Providers as Pins */}
+            {/* Providers as Visual Pins */}
             {providers.map((p) => (
               <div 
                 key={p.id}
                 className="absolute transform -translate-x-1/2 -translate-y-1/2 group cursor-pointer"
                 style={{ top: `${p.lat}%`, left: `${p.lng}%` }}
               >
-                <div className="relative flex flex-col items-center">
-                  <div className="absolute bottom-full mb-2 bg-white text-primary text-[8px] font-black px-2 py-0.5 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10 border border-primary/5">
-                    {p.name}
+                <div className="flex flex-col items-center">
+                  <div className="relative mb-[-8px] z-10">
+                    <div className="h-14 w-14 rounded-full border-4 border-accent bg-white shadow-xl overflow-hidden ring-2 ring-accent/20">
+                      <Image 
+                        src={p.image} 
+                        alt={p.name} 
+                        fill 
+                        className="object-cover"
+                        data-ai-hint="artisan portrait"
+                      />
+                    </div>
                   </div>
-                  <div className="relative">
-                    <div className="absolute inset-0 bg-primary/20 rounded-full animate-ping opacity-40"></div>
-                    <MapPin className="h-6 w-6 text-primary fill-white shadow-xl" />
-                  </div>
+                  <Badge className="bg-accent text-accent-foreground font-black text-[10px] px-3 py-0.5 rounded-xl shadow-lg border-2 border-white">
+                    {p.distance}
+                  </Badge>
                 </div>
               </div>
             ))}
 
-            {/* User Position */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-              <div className="h-4 w-4 bg-blue-500 rounded-full border-2 border-white shadow-lg ring-4 ring-blue-500/10"></div>
+            {/* User Position - Blue Location Pin */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+              <div className="relative">
+                <div className="absolute inset-0 bg-blue-500/20 rounded-full animate-ping"></div>
+                <div className="relative filter drop-shadow-[0_4px_8px_rgba(59,130,246,0.5)]">
+                  <MapPin className="h-10 w-10 text-blue-600 fill-blue-600" />
+                  <div className="absolute top-[20%] left-1/2 -translate-x-1/2 h-3 w-3 bg-white rounded-full"></div>
+                </div>
+              </div>
             </div>
 
-            <div className="absolute bottom-4 right-4 z-20">
+            <div className="absolute bottom-4 right-4 z-30">
               <Link href="/discovery">
                 <Button size="icon" className="h-11 w-11 rounded-2xl shadow-xl bg-primary text-white">
                   <NavIcon className="h-5 w-5" />
@@ -151,7 +168,7 @@ export default function Home() {
               </Link>
             </div>
 
-            <div className="absolute top-4 left-4 z-20">
+            <div className="absolute top-4 left-4 z-30">
               <Badge variant="secondary" className="bg-white/90 backdrop-blur-sm border-none shadow-sm text-primary font-bold">
                 Nearby: {providers.length}
               </Badge>
@@ -172,7 +189,7 @@ export default function Home() {
                   <CardContent className="p-0 flex h-full">
                     <div className="relative w-1/3 h-full">
                       <Image 
-                        src={provider.image} 
+                        src={`https://picsum.photos/seed/${provider.id}full/400/300`} 
                         alt={provider.name} 
                         fill 
                         className="object-cover"
