@@ -7,14 +7,14 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Navigation } from "@/components/Navigation"
-import { Search, MapPin, Star, Filter, Wrench, Brush, Hammer, Zap, Trees, Navigation as NavIcon } from "lucide-react"
+import { Search, MapPin, Star, Wrench, Brush, Hammer, Zap, Trees, Navigation as NavIcon } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 
 const categories = [
   { id: "plumbing", name: "Plumber", icon: Wrench },
   { id: "painting", name: "Painter", icon: Brush },
-  { id: "carpentry", name: "Welder", icon: Hammer },
+  { id: "welder", name: "Welder", icon: Hammer },
   { id: "electrical", name: "Electrician", icon: Zap },
   { id: "gardening", name: "Gardener", icon: Trees },
 ]
@@ -95,13 +95,13 @@ export default function Home() {
           <div className="flex justify-between items-center mb-3">
             <h2 className="text-sm font-bold uppercase tracking-tight text-muted-foreground">Categories</h2>
           </div>
-          <div className="flex gap-4 overflow-x-auto pb-2 no-scrollbar">
+          <div className="flex justify-between w-full pb-2">
             {categories.map((cat) => (
-              <div key={cat.id} className="flex flex-col items-center gap-1.5 min-w-[70px]">
+              <div key={cat.id} className="flex flex-col items-center gap-1.5 flex-1">
                 <div className="h-12 w-12 rounded-2xl bg-white border border-border/50 flex items-center justify-center text-primary shadow-sm active:scale-95 transition-transform">
                   <cat.icon className="h-5 w-5" />
                 </div>
-                <span className="text-[10px] font-bold text-muted-foreground truncate w-full text-center">{cat.name}</span>
+                <span className="text-[10px] font-bold text-muted-foreground text-center w-full truncate">{cat.name}</span>
               </div>
             ))}
           </div>
