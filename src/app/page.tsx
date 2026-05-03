@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Navigation } from "@/components/Navigation"
-import { Search, MapPin, Star, Filter, Wrench, Brush, Hammer, Zap, Trees } from "lucide-react"
+import { Search, MapPin, Star, Filter, Wrench, Brush, Hammer, Zap, Trees, Navigation as NavIcon } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 
@@ -28,6 +28,8 @@ const providers = [
     reviews: 124,
     distance: "1.2 km",
     image: "https://picsum.photos/seed/p1/400/300",
+    lat: 35,
+    lng: 45
   },
   {
     id: "p2",
@@ -37,6 +39,8 @@ const providers = [
     reviews: 86,
     distance: "2.5 km",
     image: "https://picsum.photos/seed/p2/400/300",
+    lat: 55,
+    lng: 65
   },
   {
     id: "p3",
@@ -46,6 +50,8 @@ const providers = [
     reviews: 210,
     distance: "0.8 km",
     image: "https://picsum.photos/seed/p3/400/300",
+    lat: 25,
+    lng: 25
   },
 ]
 
@@ -62,7 +68,7 @@ export default function Home() {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input 
             placeholder="Search services..." 
-            className="pl-10 h-12 rounded-full border-border bg-card"
+            className="pl-10 h-12 rounded-full border-border bg-card shadow-sm"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -88,12 +94,66 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Interactive Map Section */}
+      <section className="px-6 mt-8">
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="text-xl font-headline font-bold">Nearby Experts</h2>
+          <Link href="/discovery">
+            <span className="text-xs font-bold text-primary uppercase tracking-wider hover:underline">Full Map</span>
+          </Link>
+        </div>
+        <Card className="relative h-56 rounded-[2rem] overflow-hidden border-none shadow-2xl bg-[#f0f4f8] group">
+          {/* Mock Map Grid */}
+          <div className="absolute inset-0 opacity-20 bg-[radial-gradient(hsl(var(--primary))_1px,transparent_1px)] [background-size:20px_20px]"></div>
+          
+          {/* Animated Paths */}
+          <svg className="absolute inset-0 w-full h-full opacity-10 pointer-events-none">
+            <path d="M0 40 Q 100 20 200 80 T 400 40" fill="none" stroke="currentColor" strokeWidth="3" className="text-primary" />
+            <path d="M50 0 V 300" fill="none" stroke="currentColor" strokeWidth="1" className="text-primary" />
+            <path d="M0 120 H 500" fill="none" stroke="currentColor" strokeWidth="1" className="text-primary" />
+          </svg>
+
+          {/* Map Pins */}
+          {providers.map((p) => (
+            <div 
+              key={p.id}
+              className="absolute group/pin cursor-pointer transition-all duration-300 hover:scale-125 hover:-translate-y-2"
+              style={{ top: `${p.lat}%`, left: `${p.lng}%` }}
+            >
+              <div className="relative flex flex-col items-center">
+                <div className="absolute bottom-full mb-2 bg-white text-primary text-[9px] font-bold px-2 py-1 rounded-full shadow-lg opacity-0 group-hover/pin:opacity-100 transition-opacity whitespace-nowrap z-10 border border-primary/10">
+                  {p.name}
+                </div>
+                <div className="relative">
+                  <div className="absolute inset-0 bg-primary/20 rounded-full animate-ping group-hover/pin:animate-none"></div>
+                  <MapPin className="h-7 w-7 text-primary fill-white drop-shadow-xl" />
+                </div>
+              </div>
+            </div>
+          ))}
+
+          {/* User Current Location Indicator */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+            <div className="relative h-5 w-5">
+              <div className="absolute inset-0 bg-blue-500 rounded-full animate-ping opacity-30"></div>
+              <div className="relative h-full w-full bg-blue-600 rounded-full border-2 border-white shadow-lg"></div>
+            </div>
+          </div>
+
+          <div className="absolute bottom-4 right-4">
+            <Button size="icon" className="h-10 w-10 rounded-2xl shadow-xl bg-primary text-white hover:rotate-12 transition-transform">
+              <NavIcon className="h-5 w-5" />
+            </Button>
+          </div>
+        </Card>
+      </section>
+
       <section className="px-6 mt-auto mb-10 space-y-4">
         <h2 className="text-xl font-headline font-bold">Top Rated Near You</h2>
         <div className="flex gap-4 overflow-x-auto pb-6 no-scrollbar -mx-6 px-6">
           {providers.map((provider) => (
             <Link key={provider.id} href={`/provider/${provider.id}`} className="min-w-[280px]">
-              <Card className="overflow-hidden border-border hover:shadow-md transition-all h-full">
+              <Card className="overflow-hidden border-border hover:shadow-md transition-all h-full bg-white/50 backdrop-blur-sm">
                 <CardContent className="p-0 flex flex-col">
                   <div className="relative h-44 w-full">
                     <Image 
