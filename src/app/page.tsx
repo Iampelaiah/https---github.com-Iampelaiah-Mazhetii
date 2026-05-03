@@ -153,16 +153,26 @@ export default function Home() {
               </div>
             </div>
 
-            {/* AI Assistant Toggle Button */}
-            <div className="absolute bottom-6 left-6 z-30">
+            {/* AI Assistant Toggle Button with Ghost Hover Animation */}
+            <motion.div 
+              animate={{ 
+                y: [0, -10, 0],
+              }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+              className="absolute bottom-6 left-6 z-30"
+            >
               <Button 
                 onClick={() => setShowAiInput(!showAiInput)}
-                className="h-14 px-6 rounded-2xl bg-primary text-white shadow-2xl shadow-primary/40 gap-2 font-bold"
+                className="h-14 px-6 rounded-2xl bg-primary text-white shadow-2xl shadow-primary/40 gap-2 font-bold hover:scale-105 transition-transform"
               >
                 <Sparkles className="h-5 w-5 fill-accent text-accent" />
                 Post Job with AI
               </Button>
-            </div>
+            </motion.div>
           </div>
         </section>
 
