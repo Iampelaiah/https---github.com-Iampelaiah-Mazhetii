@@ -3,9 +3,10 @@
 import { Navigation } from "@/components/Navigation"
 import { Input } from "@/components/ui/input"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Search, Send, MoreHorizontal, ChevronLeft, Phone, Video, Paperclip } from "lucide-react"
+import { Search, Send, MoreHorizontal, ChevronLeft, Phone, Video, Paperclip, MapPin, Image as ImageIcon, Camera } from "lucide-react"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
+import { motion, AnimatePresence } from "framer-motion"
 
 const MOCK_CHATS = [
   { 
@@ -48,8 +49,15 @@ const MOCK_CHATS = [
 export default function Messages() {
   const [selectedChatId, setSelectedChatId] = useState<number | null>(null)
   const [messageText, setMessageText] = useState("")
+  const [showAttachments, setShowAttachments] = useState(false)
 
   const activeChat = MOCK_CHATS.find(c => c.id === selectedChatId)
+
+  const attachmentOptions = [
+    { icon: MapPin, label: "Live Location", color: "bg-blue-500" },
+    { icon: ImageIcon, label: "Picture", color: "bg-primary" },
+    { icon: Camera, label: "Video", color: "bg-accent" },
+  ]
 
   if (selectedChatId && activeChat) {
     return (
@@ -105,18 +113,53 @@ export default function Messages() {
         </div>
 
         {/* Message Input */}
-        <div className="p-4 border-t border-border bg-card">
+        <div className="p-4 border-t border-border bg-card relative">
+          <AnimatePresence>
+            {showAttachments && (
+              <motion.div
+                initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                className="absolute bottom-20 left-4 bg-card border border-border rounded-2xl shadow-xl p-2 flex flex-col gap-1 min-w-[160px] z-50"
+              >
+                {attachmentOptions.map((opt) => (
+                  <button
+                    key={opt.label}
+                    onClick={() => setShowAttachments(false)}
+                    className="flex items-center gap-3 p-3 hover:bg-muted rounded-xl transition-colors text-left"
+                  >
+                    <div className={`${opt.color} p-2 rounded-lg text-white`}>
+                      <opt.icon className="h-4 w-4" />
+                    </div>
+                    <span className="text-sm font-medium">{opt.label}</span>
+                  </button>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           <div className="flex gap-2 items-center">
-            <Button variant="ghost" size="icon" className="rounded-full text-muted-foreground shrink-0">
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              onClick={() => setShowAttachments(!showAttachments)}
+              className={`rounded-full shrink-0 transition-colors ${showAttachments ? 'bg-muted text-primary' : 'text-muted-foreground'}`}
+            >
               <Paperclip className="h-5 w-5" />
             </Button>
             <Input 
               value={messageText}
-              onChange={(e) => setMessageText(e.target.value)}
+              onChange={(e) => {
+                setMessageText(e.target.value)
+                if (showAttachments) setShowAttachments(false)
+              }}
               placeholder="Type a message..." 
               className="rounded-full bg-muted border-none h-11 px-6 shadow-inner" 
             />
-            <button className="h-11 w-11 bg-primary text-white rounded-full flex items-center justify-center shadow-lg active:scale-95 transition-transform shrink-0 disabled:opacity-50" disabled={!messageText}>
+            <button 
+              className="h-11 w-11 bg-primary text-white rounded-full flex items-center justify-center shadow-lg active:scale-95 transition-transform shrink-0 disabled:opacity-50" 
+              disabled={!messageText}
+            >
               <Send className="h-5 w-5" />
             </button>
           </div>
