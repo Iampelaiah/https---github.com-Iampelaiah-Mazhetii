@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Sparkles, Mail, Lock, UserPlus, LogIn } from 'lucide-react';
+import { Sparkles, Mail, Lock, UserPlus, LogIn, AlertCircle } from 'lucide-react';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -23,6 +23,8 @@ export function AuthModal({ isOpen, onOpenChange, targetPath }: AuthModalProps) 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+
+  const isProviderPath = targetPath === '/jobs';
 
   const handleQuickEntry = () => {
     setIsLoading(true);
@@ -54,15 +56,17 @@ export function AuthModal({ isOpen, onOpenChange, targetPath }: AuthModalProps) 
             </div>
             <DialogTitle className="font-headline text-3xl text-primary">Join Mazheti</DialogTitle>
             <DialogDescription className="text-muted-foreground mt-2">
-              Create an account to connect with verified artisans in your area.
+              {isProviderPath 
+                ? "Create a provider account to manage jobs and receive payments."
+                : "Create an account to connect with verified artisans in your area."}
             </DialogDescription>
           </DialogHeader>
         </div>
 
         <div className="p-8 pt-4">
-          <Tabs defaultValue="quick" className="w-full">
+          <Tabs defaultValue={isProviderPath ? "email" : "quick"} className="w-full">
             <TabsList className="grid w-full grid-cols-2 mb-6 bg-muted/50 p-1 rounded-xl">
-              <TabsTrigger value="quick" className="rounded-lg">Quick Access</TabsTrigger>
+              <TabsTrigger value="quick" disabled={isProviderPath} className="rounded-lg">Quick Access</TabsTrigger>
               <TabsTrigger value="email" className="rounded-lg">Email</TabsTrigger>
             </TabsList>
 
@@ -82,6 +86,14 @@ export function AuthModal({ isOpen, onOpenChange, targetPath }: AuthModalProps) 
             </TabsContent>
 
             <TabsContent value="email" className="space-y-4">
+              {isProviderPath && (
+                <div className="bg-accent/10 border border-accent/20 p-3 rounded-xl flex gap-3 mb-2">
+                  <AlertCircle className="h-5 w-5 text-primary shrink-0" />
+                  <p className="text-[10px] text-primary font-bold leading-tight">
+                    Service providers must use a verified email account to accept jobs and process payments.
+                  </p>
+                </div>
+              )}
               <div className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="email">Email</Label>
