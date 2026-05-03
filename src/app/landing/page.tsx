@@ -1,8 +1,9 @@
-
 "use client"
 
 import Link from "next/link"
 import Image from "next/image"
+import { useState } from "react"
+import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
@@ -17,6 +18,8 @@ import {
   MessageSquare
 } from "lucide-react"
 import { motion } from "framer-motion"
+import { useUser } from "@/firebase"
+import { AuthModal } from "@/components/auth/AuthModal"
 
 const stats = [
   { label: "Active Artisans", value: "500+" },
@@ -43,8 +46,29 @@ const features = [
 ]
 
 export default function LandingPage() {
+  const { user } = useUser();
+  const router = useRouter();
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [targetPath, setTargetPath] = useState("/");
+
+  const handleRoleSelection = (path: string) => {
+    if (user) {
+      router.push(path);
+    } else {
+      setTargetPath(path);
+      setAuthModalOpen(true);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background selection:bg-primary selection:text-white">
+      {/* Auth Modal */}
+      <AuthModal 
+        isOpen={authModalOpen} 
+        onOpenChange={setAuthModalOpen} 
+        targetPath={targetPath} 
+      />
+
       {/* Navigation */}
       <nav className="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-border/50">
         <div className="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
@@ -54,12 +78,21 @@ export default function LandingPage() {
           <div className="hidden md:flex items-center gap-8">
             <a href="#features" className="text-sm font-bold text-muted-foreground hover:text-primary transition-colors">Features</a>
             <a href="#how-it-works" className="text-sm font-bold text-muted-foreground hover:text-primary transition-colors">How it Works</a>
-            <Link href="/">
-              <Button variant="ghost" className="font-bold">Log In</Button>
-            </Link>
-            <Link href="/">
-              <Button className="bg-primary text-white font-bold rounded-xl px-6 h-11">Get Started</Button>
-            </Link>
+            {!user && (
+              <Button 
+                variant="ghost" 
+                className="font-bold"
+                onClick={() => handleRoleSelection("/")}
+              >
+                Log In
+              </Button>
+            )}
+            <Button 
+              className="bg-primary text-white font-bold rounded-xl px-6 h-11"
+              onClick={() => handleRoleSelection("/")}
+            >
+              {user ? "Dashboard" : "Get Started"}
+            </Button>
           </div>
         </div>
       </nav>
@@ -102,16 +135,21 @@ export default function LandingPage() {
                 transition={{ delay: 0.3 }}
                 className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start"
               >
-                <Link href="/">
-                  <Button size="lg" className="h-14 px-8 rounded-2xl bg-primary text-white font-bold text-lg shadow-xl shadow-primary/20 hover:scale-105 transition-transform group">
-                    Find an Expert <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                  </Button>
-                </Link>
-                <Link href="/jobs">
-                  <Button size="lg" variant="outline" className="h-14 px-8 rounded-2xl font-bold text-lg border-2">
-                    Become a Provider
-                  </Button>
-                </Link>
+                <Button 
+                  size="lg" 
+                  className="h-14 px-8 rounded-2xl bg-primary text-white font-bold text-lg shadow-xl shadow-primary/20 hover:scale-105 transition-transform group"
+                  onClick={() => handleRoleSelection("/")}
+                >
+                  Find an Expert <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                </Button>
+                <Button 
+                  size="lg" 
+                  variant="outline" 
+                  className="h-14 px-8 rounded-2xl font-bold text-lg border-2"
+                  onClick={() => handleRoleSelection("/jobs")}
+                >
+                  Become a Provider
+                </Button>
               </motion.div>
 
               <motion.div 
@@ -231,11 +269,12 @@ export default function LandingPage() {
                 ))}
               </div>
 
-              <Link href="/">
-                <Button className="h-14 px-8 rounded-2xl bg-foreground text-white font-bold mt-4">
-                  Get Started Now
-                </Button>
-              </Link>
+              <Button 
+                className="h-14 px-8 rounded-2xl bg-foreground text-white font-bold mt-4"
+                onClick={() => handleRoleSelection("/")}
+              >
+                Get Started Now
+              </Button>
             </div>
           </div>
         </div>
@@ -253,9 +292,9 @@ export default function LandingPage() {
               <div className="space-y-4">
                 <h5 className="font-bold text-sm">Platform</h5>
                 <ul className="space-y-2 text-xs text-muted-foreground">
-                  <li><Link href="/">Find an Expert</Link></li>
-                  <li><Link href="/jobs">Post a Job</Link></li>
-                  <li><Link href="/discovery">Map Discovery</Link></li>
+                  <li className="cursor-pointer" onClick={() => handleRoleSelection("/")}>Find an Expert</li>
+                  <li className="cursor-pointer" onClick={() => handleRoleSelection("/jobs")}>Post a Job</li>
+                  <li className="cursor-pointer" onClick={() => handleRoleSelection("/discovery")}>Map Discovery</li>
                 </ul>
               </div>
               <div className="space-y-4">
@@ -269,7 +308,7 @@ export default function LandingPage() {
               <div className="space-y-4">
                 <h5 className="font-bold text-sm">Support</h5>
                 <ul className="space-y-2 text-xs text-muted-foreground">
-                  <li><Link href="/messages">Help Center</Link></li>
+                  <li className="cursor-pointer" onClick={() => handleRoleSelection("/messages")}>Help Center</li>
                   <li>Contact Us</li>
                 </ul>
               </div>
