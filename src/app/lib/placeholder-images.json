@@ -1,0 +1,40 @@
+{
+  "placeholderImages": [
+    {
+      "id": "plumber-1",
+      "description": "Professional plumber at work",
+      "imageUrl": "https://picsum.photos/seed/plumb1/400/300",
+      "imageHint": "plumber professional"
+    },
+    {
+      "id": "painter-1",
+      "description": "Artistic house painter",
+      "imageUrl": "https://picsum.photos/seed/paint1/400/300",
+      "imageHint": "painter house"
+    },
+    {
+      "id": "welder-1",
+      "description": "Expert welder with mask",
+      "imageUrl": "https://picsum.photos/seed/weld1/400/300",
+      "imageHint": "welder industrial"
+    },
+    {
+      "id": "electrician-1",
+      "description": "Electrician checking wiring",
+      "imageUrl": "https://picsum.photos/seed/elec1/400/300",
+      "imageHint": "electrician repair"
+    },
+    {
+      "id": "gardener-1",
+      "description": "Landscaper in a garden",
+      "imageUrl": "https://picsum.photos/seed/garden1/400/300",
+      "imageHint": "gardener landscaping"
+    },
+    {
+      "id": "hero-image",
+      "description": "Skilled artisan working",
+      "imageUrl": "https://picsum.photos/seed/hero/1200/600",
+      "imageHint": "craftsman workshop"
+    }
+  ]
+}
