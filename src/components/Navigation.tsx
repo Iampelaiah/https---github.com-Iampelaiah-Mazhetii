@@ -1,24 +1,47 @@
+
 "use client"
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Search, Map as MapIcon, Briefcase, MessageSquare, User } from "lucide-react"
+import { 
+  Search, 
+  Map as MapIcon, 
+  Briefcase, 
+  MessageSquare, 
+  User,
+  LayoutDashboard,
+  Calendar,
+  Wallet,
+  Compass
+} from "lucide-react"
 import { cn } from "@/lib/utils"
-
-const navItems = [
-  { href: "/", label: "Home", icon: Search },
-  { href: "/discovery", label: "Map", icon: MapIcon },
-  { href: "/jobs", label: "Jobs", icon: Briefcase },
-  { href: "/messages", label: "Chat", icon: MessageSquare },
-  { href: "/profile", label: "Profile", icon: User },
-]
 
 export function Navigation() {
   const pathname = usePathname()
+  
+  // Simple role detection based on path
+  const isProvider = pathname.startsWith('/jobs') || pathname.includes('/earnings') || pathname.includes('/schedule')
+
+  const clientItems = [
+    { href: "/", label: "Home", icon: Search },
+    { href: "/discovery", label: "Explore", icon: Compass },
+    { href: "/messages", label: "Chat", icon: MessageSquare },
+    { href: "/profile", label: "Profile", icon: User },
+  ]
+
+  const providerItems = [
+    { href: "/jobs", label: "Dashboard", icon: LayoutDashboard },
+    { href: "/schedule", label: "Schedule", icon: Calendar },
+    { href: "/messages", label: "Chat", icon: MessageSquare },
+    { href: "/earnings", label: "Earnings", icon: Wallet },
+    { href: "/profile", label: "Profile", icon: User },
+  ]
+
+  const navItems = isProvider ? providerItems : clientItems
 
   return (
     <div className="fixed bottom-6 left-0 right-0 flex justify-center z-50 px-4 pointer-events-none">
-      <nav className="pointer-events-auto bg-white/20 dark:bg-black/20 backdrop-blur-2xl border border-white/30 dark:border-white/10 px-6 py-3 flex justify-between items-center shadow-[0_8px_32px_0_rgba(0,0,0,0.1)] rounded-full w-full max-w-md ring-1 ring-white/10 ring-inset">
+      <nav className="pointer-events-auto bg-white/40 dark:bg-black/40 backdrop-blur-2xl border border-white/30 dark:border-white/10 px-6 py-3 flex justify-between items-center shadow-[0_8px_32px_0_rgba(0,0,0,0.1)] rounded-full w-full max-w-md ring-1 ring-white/10 ring-inset">
         {navItems.map((item) => {
           const Icon = item.icon
           const isActive = pathname === item.href
