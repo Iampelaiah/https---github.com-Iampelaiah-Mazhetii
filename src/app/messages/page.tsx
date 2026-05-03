@@ -3,7 +3,7 @@
 import { Navigation } from "@/components/Navigation"
 import { Input } from "@/components/ui/input"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Search, Send, MoreHorizontal, ChevronLeft, Phone, Video } from "lucide-react"
+import { Search, Send, MoreHorizontal, ChevronLeft, Phone, Video, Paperclip } from "lucide-react"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 
@@ -107,6 +107,9 @@ export default function Messages() {
         {/* Message Input */}
         <div className="p-4 border-t border-border bg-card">
           <div className="flex gap-2 items-center">
+            <Button variant="ghost" size="icon" className="rounded-full text-muted-foreground shrink-0">
+              <Paperclip className="h-5 w-5" />
+            </Button>
             <Input 
               value={messageText}
               onChange={(e) => setMessageText(e.target.value)}
