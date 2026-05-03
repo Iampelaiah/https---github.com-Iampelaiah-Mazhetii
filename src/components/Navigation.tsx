@@ -18,7 +18,7 @@ export function Navigation() {
 
   return (
     <div className="fixed bottom-6 left-0 right-0 flex justify-center z-50 px-4 pointer-events-none">
-      <nav className="pointer-events-auto bg-card/90 backdrop-blur-lg border border-border/50 px-6 py-3 flex justify-between items-center shadow-2xl rounded-full w-full max-w-md">
+      <nav className="pointer-events-auto bg-white/20 dark:bg-black/20 backdrop-blur-2xl border border-white/30 dark:border-white/10 px-6 py-3 flex justify-between items-center shadow-[0_8px_32px_0_rgba(0,0,0,0.1)] rounded-full w-full max-w-md ring-1 ring-white/10 ring-inset">
         {navItems.map((item) => {
           const Icon = item.icon
           const isActive = pathname === item.href
@@ -39,7 +39,7 @@ export function Navigation() {
                 {item.label}
               </span>
               {isActive && (
-                <span className="absolute -bottom-1 h-1 w-1 bg-primary rounded-full" />
+                <span className="absolute -bottom-1 h-1 w-1 bg-primary rounded-full shadow-[0_0_10px_rgba(var(--primary),0.5)]" />
               )}
             </Link>
           )
