@@ -11,7 +11,6 @@ import {
   Calendar,
   Wallet,
   Compass,
-  History
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -19,7 +18,7 @@ export function Navigation() {
   const pathname = usePathname()
   
   // Role detection: Providers manage jobs, schedules, and earnings.
-  const isProvider = pathname.startsWith('/jobs') || pathname.startsWith('/earnings') || pathname.startsWith('/schedule')
+  const isProvider = pathname.startsWith('/provider') || pathname.startsWith('/earnings') || pathname.startsWith('/schedule')
 
   const clientItems = [
     { href: "/client", label: "Home", icon: Search },
@@ -30,7 +29,7 @@ export function Navigation() {
   ]
 
   const providerItems = [
-    { href: "/jobs", label: "Dashboard", icon: LayoutDashboard },
+    { href: "/provider", label: "Dashboard", icon: LayoutDashboard },
     { href: "/schedule", label: "Schedule", icon: Calendar },
     { href: "/messages", label: "Chat", icon: MessageSquare },
     { href: "/earnings", label: "Earnings", icon: Wallet },

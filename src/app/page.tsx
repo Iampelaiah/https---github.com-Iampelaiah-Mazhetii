@@ -147,7 +147,7 @@ export default function LandingPage() {
                   size="lg" 
                   variant="outline" 
                   className="h-14 px-8 rounded-2xl font-bold text-lg border-2"
-                  onClick={() => handleRoleSelection("/jobs")}
+                  onClick={() => handleRoleSelection("/provider")}
                 >
                   Become a Provider
                 </Button>
@@ -294,7 +294,7 @@ export default function LandingPage() {
                 <h5 className="font-bold text-sm">Platform</h5>
                 <ul className="space-y-2 text-xs text-muted-foreground">
                   <li className="cursor-pointer" onClick={() => handleRoleSelection("/client")}>Find an Expert</li>
-                  <li className="cursor-pointer" onClick={() => handleRoleSelection("/jobs")}>Post a Job</li>
+                  <li className="cursor-pointer" onClick={() => handleRoleSelection("/provider")}>Post a Job</li>
                   <li className="cursor-pointer" onClick={() => handleRoleSelection("/discovery")}>Map Discovery</li>
                 </ul>
               </div>

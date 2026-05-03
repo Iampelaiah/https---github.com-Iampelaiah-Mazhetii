@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -24,13 +25,11 @@ export function AuthModal({ isOpen, onOpenChange, targetPath }: AuthModalProps) 
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  const isProviderPath = targetPath === '/jobs';
+  const isProviderPath = targetPath === '/provider';
 
   const handleQuickEntry = () => {
     setIsLoading(true);
     initiateAnonymousSignIn(auth);
-    // Navigation is handled by auth state observer in layout/provider, 
-    // but we'll close and navigate for immediate feedback
     onOpenChange(false);
     router.push(targetPath);
   };

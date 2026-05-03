@@ -1,3 +1,4 @@
+
 "use client"
 
 import Link from "next/link"
@@ -49,7 +50,7 @@ export default function LandingPage() {
   const { user } = useUser();
   const router = useRouter();
   const [authModalOpen, setAuthModalOpen] = useState(false);
-  const [targetPath, setTargetPath] = useState("/");
+  const [targetPath, setTargetPath] = useState("/client");
 
   const handleRoleSelection = (path: string) => {
     if (user) {
@@ -82,14 +83,14 @@ export default function LandingPage() {
               <Button 
                 variant="ghost" 
                 className="font-bold"
-                onClick={() => handleRoleSelection("/")}
+                onClick={() => handleRoleSelection("/client")}
               >
                 Log In
               </Button>
             )}
             <Button 
               className="bg-primary text-white font-bold rounded-xl px-6 h-11"
-              onClick={() => handleRoleSelection("/")}
+              onClick={() => handleRoleSelection("/client")}
             >
               {user ? "Dashboard" : "Get Started"}
             </Button>
@@ -138,7 +139,7 @@ export default function LandingPage() {
                 <Button 
                   size="lg" 
                   className="h-14 px-8 rounded-2xl bg-primary text-white font-bold text-lg shadow-xl shadow-primary/20 hover:scale-105 transition-transform group"
-                  onClick={() => handleRoleSelection("/")}
+                  onClick={() => handleRoleSelection("/client")}
                 >
                   Find an Expert <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
@@ -146,7 +147,7 @@ export default function LandingPage() {
                   size="lg" 
                   variant="outline" 
                   className="h-14 px-8 rounded-2xl font-bold text-lg border-2"
-                  onClick={() => handleRoleSelection("/jobs")}
+                  onClick={() => handleRoleSelection("/provider")}
                 >
                   Become a Provider
                 </Button>
@@ -271,7 +272,7 @@ export default function LandingPage() {
 
               <Button 
                 className="h-14 px-8 rounded-2xl bg-foreground text-white font-bold mt-4"
-                onClick={() => handleRoleSelection("/")}
+                onClick={() => handleRoleSelection("/client")}
               >
                 Get Started Now
               </Button>
@@ -292,8 +293,8 @@ export default function LandingPage() {
               <div className="space-y-4">
                 <h5 className="font-bold text-sm">Platform</h5>
                 <ul className="space-y-2 text-xs text-muted-foreground">
-                  <li className="cursor-pointer" onClick={() => handleRoleSelection("/")}>Find an Expert</li>
-                  <li className="cursor-pointer" onClick={() => handleRoleSelection("/jobs")}>Post a Job</li>
+                  <li className="cursor-pointer" onClick={() => handleRoleSelection("/client")}>Find an Expert</li>
+                  <li className="cursor-pointer" onClick={() => handleRoleSelection("/provider")}>Post a Job</li>
                   <li className="cursor-pointer" onClick={() => handleRoleSelection("/discovery")}>Map Discovery</li>
                 </ul>
               </div>
