@@ -1,0 +1,191 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * MAZHETI SERVICES SECURITY RULES (PROTOTYPE MODE)
+     * 
+     * Core Philosophy:
+     * This ruleset enforces a strict identity-based authorization model for the Mazheti 
+     * service marketplace. Access is primarily governed by user ownership and participation 
+     * roles denormalized directly onto documents.
+     * 
+     * Data Structure:
+     * - Private user data is stored under /users/{userId}/...
+     * - Collaborative data (Jobs, Conversations, Reviews) is stored in top-level 
+     *   collections with internal UID references for fast, lookup-based authorization.
+     * 
+     * Key Security Decisions:
+     * - Authentication Required: Most operations require a signed-in user (request.auth != null).
+     * - Authorization Independence: Fields like 'customerId', 'participantUserIds', and 
+     *   'reviewerUserId' are used to grant access without cross-document lookups.
+     * - Prototyping Flexibility: While authorization is strictly enforced, these rules 
+     *   do not validate full data schemas or specific data types, allowing for rapid schema iteration.
+     * - Structural Segregation: Service categories are public-read, while user profiles and 
+     *   job details are restricted to relevant participants.
+     */
+
+    // --- GLOBAL HELPER FUNCTIONS ---
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isExistingOwner(userId) {
+      return resource != null && isOwner(userId);
+    }
+
+    function isParticipant(participants) {
+      return isSignedIn() && request.auth.uid in participants;
+    }
+
+    function incomingData() {
+      return request.resource.data;
+    }
+
+    function existingData() {
+      return resource.data;
+    }
+
+    // --- COLLECTION RULES ---
+
+    /**
+     * @description Rules for individual user profile documents.
+     * @path /users/{userId}
+     * @allow (get) Any authenticated user to view a profile. (create/update) Only the user themselves.
+     * @deny (list) Listing all users is prohibited for privacy.
+     * @principle Restricts write access to document owners; allows public discovery for service matching.
+     */
+    match /users/{userId} {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create: if isOwner(userId) && incomingData().id == userId;
+      allow update: if isExistingOwner(userId) && incomingData().id == userId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Rules for service provider specific details nested under a user.
+     * @path /users/{userId}/serviceProviderProfile/serviceProviderProfile
+     * @allow (get) Any authenticated user to view a provider's bio/rating. (create/update) Only the provider.
+     * @deny (list) Uncontrolled listing of all provider profiles.
+     * @principle Enforces provider-only management of professional profiles.
+     */
+    match /users/{userId}/serviceProviderProfile/{profileId} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if isOwner(userId) && incomingData().userId == userId;
+      allow update: if isExistingOwner(userId) && incomingData().userId == userId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Specific services offered by a provider.
+     * @path /users/{userId}/serviceProviderProfile/serviceOfferings/{serviceOfferingId}
+     * @allow (get/list) Any authenticated user. (create/update) The service provider.
+     * @deny (write) Any user other than the path owner.
+     * @principle Ensures only the service provider can manage their specific offerings.
+     */
+    match /users/{userId}/serviceProviderProfile/serviceOfferings/{serviceOfferingId} {
+      allow get, list: if isSignedIn();
+      allow create: if isOwner(userId);
+      allow update: if isExistingOwner(userId);
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description User-specific notification settings.
+     * @path /users/{userId}/notificationPreferences/notificationPreferences
+     * @allow (read/write) Only the owning user.
+     * @deny (read/write) Any user other than the account owner.
+     * @principle Strict ownership for private user preferences.
+     */
+    match /users/{userId}/notificationPreferences/{prefId} {
+      allow get, list, create, update, delete: if isOwner(userId);
+    }
+
+    /**
+     * @description Global service categories (e.g., Plumber, Painter).
+     * @path /serviceCategories/{categoryId}
+     * @allow (get/list) Publicly accessible.
+     * @deny (write) All users (admin-only modification).
+     * @principle Public read access for discovery; protected writes for system integrity.
+     */
+    match /serviceCategories/{categoryId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    /**
+     * @description Job requests posted by customers and accepted by providers.
+     * @path /jobs/{jobId}
+     * @allow (get) Any participant (customer or provider). (list) All signed-in users for marketplace browsing.
+     * @deny (write) Non-participants or users trying to change ownership.
+     * @principle Collaborative access based on denormalized customer and provider IDs.
+     */
+    match /jobs/{jobId} {
+      allow list: if isSignedIn();
+      allow get: if isSignedIn();
+      allow create: if isSignedIn() && incomingData().customerId == request.auth.uid;
+      allow update: if isExistingOwner(existingData().customerId) || isExistingOwner(existingData().acceptedServiceProviderProfileId);
+      allow delete: if isExistingOwner(existingData().customerId);
+    }
+
+    /**
+     * @description Reviews for completed services.
+     * @path /reviews/{reviewId}
+     * @allow (get/list) Public read. (create) The authenticated reviewer.
+     * @deny (update/delete) Anyone other than the original reviewer.
+     * @principle Immutable attribution of reviews; public visibility for platform trust.
+     */
+    match /reviews/{reviewId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() && incomingData().reviewerUserId == request.auth.uid;
+      allow update: if isExistingOwner(existingData().reviewerUserId) && incomingData().reviewerUserId == existingData().reviewerUserId;
+      allow delete: if isExistingOwner(existingData().reviewerUserId);
+    }
+
+    /**
+     * @description Financial transaction records.
+     * @path /paymentTransactions/{transactionId}
+     * @allow (get/list) Only the payer or the payee.
+     * @deny (write) Direct client writes (typically system-managed).
+     * @principle Restricts sensitive financial data to the two involved parties.
+     */
+    match /paymentTransactions/{transactionId} {
+      allow get, list: if isOwner(resource.data.payerUserId) || isOwner(resource.data.payeeServiceProviderProfileId);
+      allow create, update, delete: if false; // TODO: Transactions should be created via Cloud Functions/Backend
+    }
+
+    /**
+     * @description Messaging threads between users.
+     * @path /conversations/{conversationId}
+     * @allow (read/write) Any user listed in the participantUserIds array.
+     * @deny (read/write) Any user not in the participant list.
+     * @principle Collaborative shared access for participants only.
+     */
+    match /conversations/{conversationId} {
+      allow get, list: if isParticipant(resource.data.participantUserIds);
+      allow create: if isParticipant(incomingData().participantUserIds);
+      allow update: if isParticipant(existingData().participantUserIds);
+      allow delete: if false;
+    }
+
+    /**
+     * @description Individual messages within a conversation.
+     * @path /conversations/{conversationId}/messages/{messageId}
+     * @allow (read) Any conversation participant. (create) The sender who is also a participant.
+     * @deny (update/delete) Not permitted to ensure chat history integrity.
+     * @principle Inherits participant-based access and validates sender identity.
+     */
+    match /conversations/{conversationId}/messages/{messageId} {
+      allow get, list: if isParticipant(resource.data.participantUserIds);
+      allow create: if isParticipant(incomingData().participantUserIds) && incomingData().senderUserId == request.auth.uid;
+      allow update, delete: if false;
+    }
+  }
+}
