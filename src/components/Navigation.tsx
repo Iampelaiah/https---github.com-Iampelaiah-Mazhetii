@@ -18,26 +18,23 @@ import { cn } from "@/lib/utils"
 export function Navigation() {
   const pathname = usePathname()
   
-  // Role detection logic
-  const isProvider = pathname.startsWith('/provider') || 
-                     pathname.startsWith('/portfolio') || 
-                     pathname.startsWith('/schedule') ||
-                     pathname.startsWith('/earnings')
+  // Role detection logic based on sub-path
+  const isProvider = pathname.startsWith('/provider')
 
   const clientItems = [
-    { href: "/client", label: "Home", icon: Search },
-    { href: "/discovery", label: "Explore", icon: Compass },
-    { href: "/messages", label: "Chat", icon: MessageSquare },
-    { href: "/wallet", label: "Wallet", icon: Wallet },
-    { href: "/profile", label: "Profile", icon: User },
+    { href: "/client/home", label: "Home", icon: Search },
+    { href: "/client/explore", label: "Explore", icon: Compass },
+    { href: "/client/chat", label: "Chat", icon: MessageSquare },
+    { href: "/client/wallet", label: "Wallet", icon: Wallet },
+    { href: "/client/profile", label: "Profile", icon: User },
   ]
 
   const providerItems = [
-    { href: "/provider", label: "Dashboard", icon: LayoutDashboard },
-    { href: "/schedule", label: "Schedule", icon: Calendar },
-    { href: "/messages", label: "Chat", icon: MessageSquare },
-    { href: "/portfolio", label: "Portfolio", icon: Camera },
-    { href: "/profile", label: "Profile", icon: User },
+    { href: "/provider/dashboard", label: "Dashboard", icon: LayoutDashboard },
+    { href: "/provider/schedule", label: "Schedule", icon: Calendar },
+    { href: "/provider/chat", label: "Chat", icon: MessageSquare },
+    { href: "/provider/portfolio", label: "Portfolio", icon: Camera },
+    { href: "/provider/profile", label: "Profile", icon: User },
   ]
 
   const navItems = isProvider ? providerItems : clientItems
