@@ -1,6 +1,7 @@
+
 "use client"
 
-import { useState } from "react"
+import { useState, useRef } from "react"
 import { Navigation } from "@/components/Navigation"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -16,10 +17,20 @@ import {
   FileText,
   MapPin,
   ShieldCheck,
-  Star
+  Edit2,
+  RefreshCw
 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
+import { Input } from "@/components/ui/input"
+import { 
+  Dialog, 
+  DialogContent, 
+  DialogHeader, 
+  DialogTitle, 
+  DialogTrigger,
+  DialogFooter
+} from "@/components/ui/dialog"
 
 const MOCK_REQUESTS = [
   { id: "r1", title: "Kitchen Sink Leak", status: "Active", date: "Oct 24", pro: "Thabo's Plumbing" },
@@ -27,28 +38,102 @@ const MOCK_REQUESTS = [
 ]
 
 export default function ClientProfile() {
-  const [requests, setRequests] = useState(MOCK_REQUESTS)
+  const [name, setName] = useState("Alice Munroe")
+  const [location, setLocation] = useState("Harare, Zimbabwe")
+  const [profileImage, setProfileImage] = useState("https://picsum.photos/seed/client_me/200/200")
+  const [requests] = useState(MOCK_REQUESTS)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+
+  const handleImageClick = () => {
+    fileInputRef.current?.click()
+  }
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (file) {
+      // In a real app, upload to storage. Here we use a local preview.
+      const reader = new FileReader()
+      reader.onloadend = () => {
+        setProfileImage(reader.result as string)
+      }
+      reader.readAsDataURL(file)
+    }
+  }
 
   return (
     <div className="min-h-screen p-6 bg-background pb-28">
       <header className="pt-10 pb-8 flex flex-col items-center text-center space-y-4">
-        <div className="relative">
-          <Avatar className="h-28 w-28 border-4 border-primary shadow-xl ring-2 ring-primary/20">
-            <AvatarImage src="https://picsum.photos/seed/client_me/200/200" />
+        <div className="relative group cursor-pointer" onClick={handleImageClick}>
+          <Avatar className="h-28 w-28 border-4 border-primary shadow-xl ring-2 ring-primary/20 transition-transform group-hover:scale-105">
+            <AvatarImage src={profileImage} />
             <AvatarFallback>AM</AvatarFallback>
           </Avatar>
+          <div className="absolute inset-0 bg-black/20 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+            <Edit2 className="h-6 w-6 text-white" />
+          </div>
           <div className="absolute bottom-1 right-1 h-8 w-8 bg-blue-500 rounded-full border-4 border-background flex items-center justify-center">
             <ShieldCheck className="h-4 w-4 text-white" />
           </div>
+          <input 
+            type="file" 
+            ref={fileInputRef} 
+            className="hidden" 
+            accept="image/*" 
+            onChange={handleImageChange} 
+          />
         </div>
-        <div>
-          <div className="flex items-center justify-center gap-2 mb-1">
-            <h1 className="text-2xl font-headline font-bold text-primary italic">Alice Munroe</h1>
-            <Badge variant="outline" className="bg-primary/5 text-primary border-primary/10 text-[8px] font-black h-4 uppercase">CLIENT</Badge>
-          </div>
-          <p className="text-muted-foreground text-sm flex items-center justify-center gap-1">
-            <MapPin className="h-3 w-3" /> Harare, Zimbabwe
-          </p>
+
+        <div className="space-y-1">
+          <Dialog>
+            <DialogTrigger asChild>
+              <div className="flex items-center justify-center gap-2 cursor-pointer group">
+                <h1 className="text-2xl font-headline font-bold text-primary italic group-hover:text-primary/80 transition-colors">
+                  {name}
+                </h1>
+                <Edit2 className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100" />
+              </div>
+            </DialogTrigger>
+            <DialogContent className="rounded-[2rem]">
+              <DialogHeader>
+                <DialogTitle>Edit Profile Name</DialogTitle>
+              </DialogHeader>
+              <div className="py-4">
+                <Input 
+                  value={name} 
+                  onChange={(e) => setName(e.target.value)} 
+                  placeholder="Your Name"
+                  className="rounded-xl h-12"
+                />
+              </div>
+            </DialogContent>
+          </Dialog>
+
+          <Link href="/provider/dashboard">
+            <Badge variant="outline" className="bg-primary/5 text-primary border-primary/10 text-[8px] font-black h-4 uppercase cursor-pointer hover:bg-primary hover:text-white transition-all">
+              <RefreshCw className="h-2 w-2 mr-1" /> Switch to Provider
+            </Badge>
+          </Link>
+          
+          <Dialog>
+            <DialogTrigger asChild>
+              <p className="text-muted-foreground text-sm flex items-center justify-center gap-1 cursor-pointer hover:text-primary transition-colors">
+                <MapPin className="h-3 w-3" /> {location}
+              </p>
+            </DialogTrigger>
+            <DialogContent className="rounded-[2rem]">
+              <DialogHeader>
+                <DialogTitle>Update Location</DialogTitle>
+              </DialogHeader>
+              <div className="py-4">
+                <Input 
+                  value={location} 
+                  onChange={(e) => setLocation(e.target.value)} 
+                  placeholder="City, Country"
+                  className="rounded-xl h-12"
+                />
+              </div>
+            </DialogContent>
+          </Dialog>
         </div>
         
         <div className="flex gap-4">
